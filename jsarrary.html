@@ -1,0 +1,145 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Array Operations Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: #f9fafb;
+    }
+    h2 {
+      color: #333;
+    }
+    input, button {
+      padding: 6px 10px;
+      margin: 4px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #arrView div {
+      background: #fff;
+      padding: 5px 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      margin: 3px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Array Operations Interactive</h2>
+
+  <div>
+    <input id="addVal" placeholder="Value to add" />
+    <button id="btnAdd">Push</button>
+    <button id="btnPop">Pop</button>
+    <button id="btnShift">Shift</button>
+    <button id="btnSort">Sort</button>
+    <button id="btnReverse">Reverse</button>
+  </div>
+
+  <div>
+    <button id="btnMap">Map (prefix "Item:")</button>
+    <button id="btnFilter">Filter (only ≥ 10 numeric)</button>
+    <button id="btnReduce">Reduce (sum numeric)</button>
+  </div>
+
+  <h3>Array Content</h3>
+  <div id="arrView"></div>
+
+  <script>
+    // Initial array
+    let arr = [1, 2, 15, 8, 'hello'];
+
+    // Function to display array elements
+    function show() {
+      const container = document.getElementById('arrView');
+      container.innerHTML = '';
+      arr.forEach((v, i) => {
+        const el = document.createElement('div');
+        el.textContent = `${i}: ${JSON.stringify(v)}`;
+        container.appendChild(el);
+      });
+    }
+
+    // Push new value
+    document.getElementById('btnAdd').addEventListener('click', () => {
+      const v = document.getElementById('addVal').value;
+      if (v !== '') arr.push(v);
+      document.getElementById('addVal').value = '';
+      show();
+    });
+
+    // Pop last element
+    document.getElementById('btnPop').addEventListener('click', () => {
+      arr.pop();
+      show();
+    });
+
+    // Shift (remove first element)
+    document.getElementById('btnShift').addEventListener('click', () => {
+      arr.shift();
+      show();
+    });
+
+    // Sort numerically if possible, otherwise lexicographically
+    document.getElementById('btnSort').addEventListener('click', () => {
+      arr.sort((a, b) => {
+        const na = Number(a), nb = Number(b);
+        if (!isNaN(na) && !isNaN(nb)) return na - nb;
+        return String(a).localeCompare(String(b));
+      });
+      show();
+    });
+
+    // Reverse array
+    document.getElementById('btnReverse').addEventListener('click', () => {
+      arr.reverse();
+      show();
+    });
+
+    // Map example: add prefix
+    document.getElementById('btnMap').addEventListener('click', () => {
+      arr = arr.map(x => `Item:${x}`);
+      show();
+    });
+
+    // Filter example: keep only numeric >= 10
+    document.getElementById('btnFilter').addEventListener('click', () => {
+      arr = arr.filter(x => {
+        const n = Number(x);
+        return !isNaN(n) && n >= 10;
+      });
+      show();
+    });
+
+    // Reduce example: sum numeric values
+    document.getElementById('btnReduce').addEventListener('click', () => {
+      const sum = arr.reduce((acc, cur) => {
+        const n = Number(cur);
+        if (!isNaN(n)) return acc + n;
+        return acc;
+      }, 0);
+      alert('Numeric sum = ' + sum);
+    });
+
+    // Show initial array
+    show();
+  </script>
+
+  <footer style="margin-top:20px; font-size:12px; color:#666;">
+    Authors: Md Naqib Imtiaz Hussain (naqib.hussain@northsouth.edu), 
+    Kazi Tanvir Akter (kazi.tanvirakter@northsouth.edu)
+  </footer>
+</body>
+</html>
